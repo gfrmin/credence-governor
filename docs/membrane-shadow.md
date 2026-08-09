@@ -299,6 +299,16 @@ vastly past the registered `n_min` of 1,000).
     Phase 2's exit criterion**, which is "a shadow window long enough to
     compare engines": the window is 95k decisions long and there is nothing in
     it to compare.
+    > **[DIAGNOSIS CORRECTED 2026-08-09 — Stage A of the post-#19 replan;
+    > `credence/docs/superpowers/specs/2026-08-09-stage-a-results.md`.]** The
+    > operational half of item 23 stands — a 100%-ask challenger cannot score
+    > against `bar_waste`, and the Phase-2 window is empty. The falsified words
+    > are *"Its own field data falsifies that description"* read as a verdict on
+    > the **policy**. Measured against the stream the engine was actually fed,
+    > `table@1` was reporting correctly: it received the 39,314-tick warm prior
+    > (rate 0.990945) plus **eight** live verdicts across 95,031 decides, and on
+    > a grid capped at 0.9 the KL-nearest rung to 0.991 is 0.9. The policy was
+    > not degenerate; the **channel** was, and `table@1` said so faithfully.
 24. **Why it is constant: `p1` is railed at the enumeration ceiling.**
     Across both forms `p1` takes exactly TWO values in 190k live decisions —
     `0.8999999999999999` (93,719 table / 93,781 latent) and `~0.4975` (1,207
@@ -308,6 +318,18 @@ vastly past the registered `n_min` of 1,000).
     plateau is `thetaPoints`' top rung: the wire runs a myopic `choose` over a
     hard-wired grid whose maximum is 0.9, and the posterior saturates there
     almost immediately and never leaves.
+
+    > **[MECHANISM CORRECTED 2026-08-09 — Stage A.]** The falsified word is
+    > ***"saturates"***. The posterior did not saturate; it **converged
+    > correctly**. Every evidence channel runs at 0.99+ — warm prior 39,314 @
+    > 0.990945, outcome good-bit 71,867 @ 0.999471 (after `_outcome_good_bit`
+    > discards 69,850 of 141,717 records, 49.3%, as ambiguous), human verdict
+    > 8 @ 1.0 — and on a grid capped at 0.9 the KL-nearest rung to those rates
+    > **is** 0.9. Per proplang's #19 record the posterior must put its mass on a
+    > declared rung, and it put it on the right one. Measured gap `|p1 − rate|`
+    > = 0.0934 → 0.0961 over 95,000 `latent@1` decides (growing, because the
+    > stream drifts further above the ceiling), flat at 0.0909 for `table@1`.
+    > In both cases the gap equals `rate − 0.9` exactly.
 25. **The ceiling reading transfers to CURRENT proplang, and this is the
     load-bearing fact.** `thetaPoints = 0.1 :| [0.2 .. 0.9]` is byte-identical
     at `d-close` (`Enumerate.hs:95-96`) and at master (`Enumerate.hs:127`) —
@@ -319,6 +341,21 @@ vastly past the registered `n_min` of 1,000).
     0.9): the issue argues the ceiling blocks a 0.96-threshold host in
     principle; these 190k decisions are that block, observed. Worth adding to
     #19 if the author wants the demand evidenced rather than argued.
+
+    > **[EXPIRED + CORRECTED 2026-08-09.]** *(a)* The transfer premise is gone:
+    > `thetaPoints` has **zero** `src/` occurrences since `c2ca82c`
+    > (2026-07-25); the grid is required consumer-declared hello data
+    > (`Host.hs:260`). The quoted byte-identical line no longer exists at
+    > master. *(b)* The falsified claim is ***"This is field evidence for
+    > proplang issue #19"***. #19 concerned a hard-wired grid and an unrouted
+    > fragment; what these records evidence is **our own evidence channel
+    > sitting above the ceiling**. The counterfactual is priced in Stage A §5:
+    > extending the grid upward moves `p1` to 0.999 on this data — a more
+    > confident report of the same degenerate channel at ~3× the per-tick cost.
+    > *(c)* #19 is now **CLOSED** (2026-08-08), ruled (ii): doctrine canonised,
+    > the fragment door deferred and demand-gated behind prefreeze-lint L10.
+    > The evidence was posted; the ask was disposed of by dissolution, not
+    > delivery.
 26. **Scope caveat, stated so it cannot be over-read.** What is measured is
     `table@1`/`latent@1` on the retired driver. It is NOT a measurement of
     `said@1` on current `proplang-host`, and it does not settle the migration
