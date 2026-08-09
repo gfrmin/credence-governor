@@ -125,6 +125,19 @@ an engine's false-block rate on grounded outcomes clears a declared bar. That ma
 
 ## Phase 2 — the membrane shadows live traffic on latent@1 (builder; admissions author's)
 
+> **[DEAD 2026-08-09 — this phase cannot be executed as written.]** `latent@1`
+> and `table@1` both have **zero occurrences** in proplang `src/`; the utility
+> forms this phase upgrades between were retired upstream, and the
+> `proplang-govhost` binary it drives was retired at `3eb291a`. The shadow it
+> describes ran, returned its reading, and was retired on 2026-07-22
+> (`docs/membrane-shadow.md` §6). Two further facts foreclose a naive revival:
+> the handshake now **requires** a `codebooks.theta` block (`Host.hs:260`), so
+> this adapter's hello would be refused outright by a current build; and the
+> reading itself was a degenerate evidence channel, not an engine result —
+> see `credence/docs/superpowers/specs/2026-08-09-stage-a-results.md`. A
+> successor is a `said@1` shadow and a **rewrite**, gated on the waste-label
+> decision, not on anything in this section.
+
 Wire `MembraneSession` as a shadow beside every live decide, and upgrade the
 adapter's handshake from `table@1` to `latent@1`: declare `said`, `residuals`,
 `tau`, `price`, and `gauge` per membrane-wire.md §6 (the shape the govhost latent
