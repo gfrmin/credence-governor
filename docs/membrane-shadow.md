@@ -330,6 +330,25 @@ vastly past the registered `n_min` of 1,000).
     > = 0.0934 → 0.0961 over 95,000 `latent@1` decides (growing, because the
     > stream drifts further above the ceiling), flat at 0.0909 for `table@1`.
     > In both cases the gap equals `rate − 0.9` exactly.
+
+    > **[EXTENDED 2026-08-09 — Stage A′.]** The parenthetical above ("discards
+    > 69,850 … as ambiguous") reads as though the discarding were the defect.
+    > It is not. Re-running the grounding classifier over the raw capture
+    > (141,714 records; 99.81% agreement on `completed`, 100% on `reverted`)
+    > splits those 69,850 into **66,117 calls the classifier could not locate
+    > (94.66%)**, 3,014 that genuinely errored (4.31%), and 484 with no
+    > follow-on action (0.69%). Among the 26,867 calls the **live result hook
+    > proves executed**, "could not locate" is **95.09%** — those calls ran and
+    > the structural replay could not find them. `_outcome_good_bit` is
+    > therefore **correct** and must not be "fixed": treating `completed=False`
+    > as a negative would teach the engine that unobservable calls are
+    > wasteful, since 94.66% of those zeros ran fine. The defensible correction
+    > (`errored`→0) yields 0.9592, whose KL-nearest rung on the shipped grid is
+    > **still 0.9** — the rail is unmoved by any label. The real defect is in
+    > the instruments: `hook.py:74` records `completed=True` for any
+    > string-bodied `tool_response`, and `outcomes._is_error` is the test it is
+    > missing. Reading:
+    > `credence/docs/superpowers/specs/2026-08-09-stage-a-prime-results.md`.
 25. **The ceiling reading transfers to CURRENT proplang, and this is the
     load-bearing fact.** `thetaPoints = 0.1 :| [0.2 .. 0.9]` is byte-identical
     at `d-close` (`Enumerate.hs:95-96`) and at master (`Enumerate.hs:127`) —
