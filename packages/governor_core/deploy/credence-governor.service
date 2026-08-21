@@ -2,11 +2,13 @@
 # restarts on crash, survives terminal/session exit. The body's fail-open means
 # a down daemon never blocks tools, but keeping it up is what adds governance.
 #
-# Install (assumes `uv tool install credence-governor-core`, which puts the
-# binary at ~/.local/bin/credence-governor-daemon; adjust ExecStart if elsewhere):
+# Install by SYMLINK, never `cp` — see README.md in this directory. A copied unit is a
+# second copy free to drift; this header told people to copy, and on the one machine
+# running the governor that is exactly what happened.
+# (assumes `uv tool install credence-governor-core`, which puts the binary at
+# ~/.local/bin/credence-governor-daemon; adjust ExecStart if elsewhere):
 #
-#   mkdir -p ~/.config/systemd/user
-#   cp packages/governor_core/deploy/credence-governor.service ~/.config/systemd/user/
+#   ln -sfn "$PWD"/packages/governor_core/deploy/credence-governor.service ~/.config/systemd/user/
 #   loginctl enable-linger "$USER"        # run even when not logged in / across reboots
 #   systemctl --user daemon-reload
 #   systemctl --user enable --now credence-governor.service
