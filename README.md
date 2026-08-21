@@ -86,11 +86,17 @@ restarts on crash, and outlives any terminal, install the shipped unit
 
 ```bash
 uv tool install credence-governor-core          # binary on PATH at ~/.local/bin
-mkdir -p ~/.config/systemd/user
-cp packages/governor_core/deploy/credence-governor.service ~/.config/systemd/user/
+ln -sfn "$PWD"/packages/governor_core/deploy/credence-governor.service ~/.config/systemd/user/
 loginctl enable-linger "$USER"                   # survive logout / reboot
+systemctl --user daemon-reload
 systemctl --user enable --now credence-governor.service
 ```
+
+Symlink rather than copy: a copied unit is a second copy free to drift, and this
+README asked for `cp` until 2026-08-22 — after which an audit found all three
+units and the retention script living only as untracked local copies on the one
+machine that runs them. [`deploy/README.md`](packages/governor_core/deploy/README.md)
+covers the retention timer and the one symlink that is easy to miss.
 
 Manage it with `systemctl --user {status,restart,stop} credence-governor` and
 `journalctl --user -u credence-governor -f`. After `uv tool upgrade
